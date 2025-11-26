@@ -1,0 +1,112 @@
+﻿@model PaymentCreateDto
+
+<h2>Alta de pago</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.mensaje))
+{
+    <div class="alert alert-info">@ViewBag.mensaje</div>
+}
+
+<form asp-controller="Payments" asp-action="Create" method="post" class="mt-4">
+
+    <!-- PAYMENT METHOD -->
+    <div class="mb-3">
+        <label class="form-label">Método de pago</label>
+        <select class="form-select" asp-for="PaymentMethod" required>
+            <option value="">Seleccione...</option>
+            <option value="Credito">Crédito</option>
+            <option value="Efectivo">Efectivo</option>
+        </select>
+    </div>
+
+    <!-- EXPENSE TYPE -->
+    <div class="mb-3">
+        <label class="form-label">Tipo de gasto</label>
+        <select class="form-select" asp-for="ExpenseType" required>
+            <option value="">Seleccione...</option>
+            <option value="Auto">Auto</option>
+            <option value="After Office">After Office</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Comida">Comida</option>
+            <option value="Reparaciones">Reparaciones</option>
+            <option value="Viáticos">Viáticos</option>
+            <option value="Indumentaria">Indumentaria</option>
+            <option value="Bonos">Bonos</option>
+            <option value="Suscripciones">Suscripciones</option>
+            <option value="Seguros">Seguros</option>
+        </select>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input type="text" class="form-control" asp-for="Description" required />
+    </div>
+
+    <!-- DISCRIMINATOR -->
+    <div class="mb-3">
+        <label class="form-label">Tipo de pago</label>
+        <select class="form-select" asp-for="Discriminator" id="discSelector" required>
+            <option value="">Seleccione...</option>
+            <option value="Unico">Único</option>
+            <option value="Recurrente">Recurrente</option>
+        </select>
+    </div>
+
+    <!-- UNIQUE PAYMENT FIELDS -->
+    <div id="uniqueFields" style="display:none">
+
+        <div class="mb-3">
+            <label class="form-label">Fecha de pago</label>
+            <input type="datetime-local" class="form-control" asp-for="PaymentDate" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Número de recibo</label>
+            <input type="number" class="form-control" asp-for="ReceiptId" />
+        </div>
+    </div>
+
+    <!-- RECURRING PAYMENT FIELDS -->
+    <div id="recurringFields" style="display:none">
+
+        <div class="mb-3">
+            <label class="form-label">Fecha desde</label>
+            <input type="datetime-local" class="form-control" asp-for="DateForm" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fecha hasta</label>
+            <input type="datetime-local" class="form-control" asp-for="DateTill" />
+        </div>
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="mb-3">
+        <label class="form-label">Monto</label>
+        <input type="number" step="0.01" class="form-control" asp-for="Amount" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Crear pago</button>
+</form>
+
+@section Scripts {
+    <script>
+        const selector = document.getElementById("discSelector");
+        const uniqueFields = document.getElementById("uniqueFields");
+        const recurringFields = document.getElementById("recurringFields");
+
+        selector.addEventListener("change", function () {
+            if (this.value === "Unico") {
+                uniqueFields.style.display = "block";
+                recurringFields.style.display = "none";
+            } else if (this.value === "Recurrente") {
+                uniqueFields.style.display = "none";
+                recurringFields.style.display = "block";
+            } else {
+                uniqueFields.style.display = "none";
+                recurringFields.style.display = "none";
+            }
+        });
+    </script>
+}

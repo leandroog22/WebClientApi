@@ -1,0 +1,35 @@
+﻿@model List<WebCliente.Models.Dtos.Payments.PaymentDtoListado>
+
+<h2>Pagos del usuario</h2>
+
+@if (ViewBag.mensaje != null)
+{
+    <p style="color:red">@ViewBag.mensaje</p>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Método de Pago</th>
+            <th>Tipo de Gasto</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Tipo de Pago</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.id</td>
+                <td>@p.paymentMethod</td>
+                <td>@p.expenseType</td>
+                <td>@p.description</td>
+                <td>@p.amount</td>
+                <td>@p.paymentType</td>
+            </tr>
+        }
+    </tbody>
+</table>

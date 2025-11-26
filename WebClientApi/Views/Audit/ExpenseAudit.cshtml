@@ -1,0 +1,46 @@
+﻿@model List<AuditExpenseDto>
+
+<h2>Auditoría por tipo de gasto</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.mensaje))
+{
+    <div class="alert alert-danger">@ViewBag.mensaje</div>
+}
+
+<form asp-action="ExpenseAudit" method="post" class="row g-3 mt-3">
+
+    <div class="col-md-4">
+        <label class="form-label">ID del gasto</label>
+        <input type="number" name="id" class="form-control" required />
+    </div>
+
+    <div class="col-md-12">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <h3 class="mt-4">Resultados</h3>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Acción</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Email</td>
+                    <td>@item.Action</td>
+                    <td>@item.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

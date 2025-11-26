@@ -1,0 +1,45 @@
+﻿@model List<EquipoDto>
+
+<h2>Equipos con pagos únicos mayores al monto dado</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.mensaje))
+{
+    <div class="alert alert-danger">@ViewBag.mensaje</div>
+}
+
+<form asp-controller="Teams" asp-action="UniquePayments" method="post" class="mt-4">
+    <div class="mb-3">
+        <label class="form-label">Monto mínimo</label>
+        <input type="number" step="0.01" class="form-control" name="amount" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar equipos</button>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <hr />
+    <h4>Resultados</h4>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre del equipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var eq in Model)
+            {
+                <tr>
+                    <td>@eq.Id</td>
+                    <td>@eq.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted mt-3">No hay equipos para mostrar.</p>
+}

@@ -1,0 +1,21 @@
+﻿@model WebCliente.Models.UsuarioDto
+
+<h2>Login</h2>
+
+<form asp-action="Login" method="post">
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="password" type="password" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Ingresar</button>
+
+    <span style="color:red">@ViewBag.mensaje</span>
+
+</form>
